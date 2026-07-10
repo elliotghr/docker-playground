@@ -1,0 +1,6 @@
+services:
+  python-appp:
+    build: .
+    volumes: 
+      - .:/usr/src/app
+

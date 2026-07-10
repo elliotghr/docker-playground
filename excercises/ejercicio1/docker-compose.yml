@@ -1,0 +1,19 @@
+services:
+  nginx:
+    container_name: nginx-dev
+    image: nginx
+    ports:
+      - "8080:80"
+    networks:
+      - backend
+
+  alpine:
+    container_name: alpine-dev
+    image: alpine
+    command: "tail -f /dev/null"
+    networks:
+      - backend
+
+networks:
+  backend:
+    name: mi-red-backend

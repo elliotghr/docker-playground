@@ -1,0 +1,38 @@
+services:
+  app:
+    container_name: marketplace-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/var/www/html
+      # Evita que los nodos locales sobreescriban el vendor interno del contenedor
+      - /var/www/html/vendor
+    ports:
+      - "3000:80"
+    restart: always
+  mysql:
+    image: mysql:latest
+    container_name: mysql-dev
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: mydatabase
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: mypassword
+    ports:
+      - "3386:3306"
+    restart: always
+    volumes:
+      - mysql-data:/var/lib/mysql
+  redis:
+    image: redis:latest
+    container_name: redis-dev
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    restart: always
+
+volumes:
+  mysql-data:
+  redis-data:
